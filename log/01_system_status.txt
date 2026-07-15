@@ -1,0 +1,108 @@
+RabbitMall 운영센터 - System Status
+
+Incident ID: RM-2026-0815-001
+Incident Title: iPad Pro 비정상 저가 주문 다량 발생
+Time: 2026-08-15 09:40 KST
+
+============================================================
+[1] Service Summary
+============================================================
+
+Service Name        : RabbitMall
+Service Type        : Online Shopping Mall
+Main Issue          : iPad Pro 상품이 130,000원에 판매됨
+Original Price      : 1,300,000 KRW
+Current Price       : 130,000 KRW
+Reported Orders     : 100 orders
+Estimated Loss      : 117,000,000 KRW
+
+Customer Center Report:
+- "아이패드가 13만원에 판매되고 있습니다."
+- "현재까지 약 100건의 주문이 접수되었습니다."
+- "상품 조회와 결제는 정상적으로 되는 것 같습니다."
+- "긴급 확인이 필요합니다."
+
+============================================================
+[2] Web Server Status
+============================================================
+
+Hostname            : rm-web-01
+Private IP          : 10.20.1.10
+Public Service      : https://www.rabbitmall.example
+Status              : Running
+Uptime              : 18 days, 04:12:33
+CPU Usage           : 21%
+Memory Usage        : 48%
+Disk Usage          : 53%
+Load Average        : 0.74, 0.81, 0.77
+Nginx Status        : Active
+Network             : Normal
+
+============================================================
+[3] Database Server Status
+============================================================
+
+Hostname            : rm-db-01
+Private IP          : 10.20.2.10
+Status              : Running
+Uptime              : 42 days, 11:28:19
+CPU Usage           : 26%
+Memory Usage        : 55%
+Disk Usage          : 61%
+Load Average        : 1.02, 0.94, 0.88
+MySQL Status        : Active
+Network             : Normal
+
+============================================================
+[4] Application Status
+============================================================
+
+Product Page        : Normal
+Cart Service        : Normal
+Checkout Service    : Normal
+Payment Gateway     : Normal
+Admin Page          : Accessible
+Order Service       : Normal
+
+============================================================
+[5] Current Alerts
+============================================================
+
+[Warning] Product price anomaly detected
+- Product ID: 1001
+- Product Name: iPad Pro 12.9
+- Previous Price: 1,300,000 KRW
+- Current Price: 130,000 KRW
+
+[Warning] Unusual order volume detected
+- Product ID: 1001
+- Orders in last 25 minutes: 100
+- Normal average: 3~5 orders/hour
+
+[Info] Web server is running
+[Info] Database server is running
+[Info] Payment gateway response is normal
+[Info] No CPU/Memory/Disk bottleneck detected
+
+============================================================
+[6] Initial Operator Notes
+============================================================
+
+This incident does NOT look like a simple service outage.
+The website is available and orders are being processed.
+
+The first question is not:
+"Why is the service down?"
+
+The first question is:
+"Who changed the product price, when, and how?"
+
+Recommended next logs:
+1. nginx_access.log
+2. admin_access.log
+3. product_audit.log
+4. mysql_general.log
+5. auth.log
+6. snort_alert.log
+
+============================================================
